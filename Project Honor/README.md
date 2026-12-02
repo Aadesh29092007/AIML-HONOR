@@ -4,7 +4,6 @@
 **Assignment:** #18 – Last-Mile Delivery Route Optimization & Courier ETA Prediction System  
 **Project type:** Educational, reproducible prototype using synthetic data
 
-> This repository is a student-friendly implementation scaffold aligned to the five-unit requirements listed for Assignment #18. It is not a production courier dispatch service. The included dataset is synthetic; no real customer or courier information is used.
 
 ## 1. What the project does
 
@@ -33,24 +32,8 @@ smart-delivery-eta/
 ├── requirements-spark.txt          # Optional PySpark dependency
 ├── requirements-torch.txt          # Optional PyTorch dependency
 ├── requirements-tensorflow.txt     # Optional TensorFlow dependency
-├── data/
-│   ├── raw/                         # Included synthetic CSV input files
-│   └── processed/                   # Generated joined tables, HDF5, memmap, Spark output
-├── src/delivery_eta/
-│   ├── config.py
-│   ├── generate_data.py
-│   ├── dispatch.py                  # Hub, Rider, OrderBatch, dispatch validation
-│   ├── exceptions.py                # CapacityExceededError and validation errors
-│   ├── data_pipeline.py             # File I/O, merge_asof, GroupBy, reshape
-│   ├── stats_ml.py                  # Patsy, statsmodels diagnostics, sklearn Pipeline
-│   ├── routing.py                   # Haversine/Manhattan, 2-opt Numba kernel
-│   ├── numpy_diagnostics.py         # Strided windows and ufunc demonstrations
-│   ├── grid_index.py                # Numba spatio-temporal grid indexing
-│   ├── storage.py                   # Structured arrays, HDF5, memmap
-│   └── visualization.py             # Matplotlib/Seaborn plots
 ├── spark_sla_audit/                 # Separately packaged SLA audit Python wheel
 ├── spark_jobs/run_spark_etl.py      # PySpark geohash partition + SLA report
-├── deep_learning/                   # Optional PyTorch and TensorFlow LSTM comparison
 ├── scripts/run_pipeline.py          # Runs the complete core workflow
 ├── tests/                           # Small checks for routing, dispatch, and SLA rules
 ├── docs/requirements-mapping.md     # Assignment rubric → implementation map
@@ -59,13 +42,8 @@ smart-delivery-eta/
 
 ## 3. Recommended environment
 
-Use **Python 3.11** if possible. Python 3.10 is also supported by the core project. Keep the project in a folder with a short path, for example `C:\Projects\smart-delivery-eta`.
-
+Use **Python 3.11** if possible. 
 ### Windows PowerShell / VS Code setup
-
-The Streamlit interface is an extra demonstration only; the five-unit marks are based on the technologies in `docs/requirements-mapping.md`.
-
-Open the project folder in VS Code, then open **Terminal → New Terminal**.
 
 ```powershell
 # 1) Create and activate a virtual environment
@@ -140,7 +118,7 @@ python scripts/prepare_spark_input.py --input data/large_spark --output data/pro
 python spark_jobs/run_spark_etl.py --input data/processed --orders data/large_spark/orders.csv --output data/processed/spark_output
 ```
 
-This creates about 1,020,000 GPS events. The larger folder is ignored by Git; do not upload generated bulk data to your class repository. The small sample in `data/raw/` remains the default reproducible demo.
+This creates about 1,020,000 GPS events. 
 
 ## 5. Optional Unit V: PyTorch vs TensorFlow ETA sequence models
 
