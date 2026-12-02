@@ -2,7 +2,6 @@
 
 **Course:** Advanced Python for Machine Learning (B.Tech. CSE – Honors in AI & ML)  
 **Assignment:** #18 – Last-Mile Delivery Route Optimization & Courier ETA Prediction System  
-**Project type:** Educational, reproducible prototype using synthetic data
 
 
 ## 1. What the project does
@@ -18,7 +17,6 @@ The core demo lets you:
 5. Improve a hub-to-stops route with a 2-opt local search (Numba `@guvectorize` when Numba is available; readable Python fallback otherwise).
 6. Store structured GPS events in HDF5 and NumPy `memmap` files.
 7. Build spatial-temporal grid indices and create ETA/route visualizations.
-8. (Optional extra) Run a Streamlit dashboard for a small live prediction and route demo. Streamlit is not listed as a required technology in the Assignment #18 rubric.
 
 Optional modules add a PySpark geohash/SLA workflow and a comparison of small LSTM regressors implemented in PyTorch and TensorFlow.
 
