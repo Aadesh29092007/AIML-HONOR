@@ -1,8 +1,6 @@
-# HOW TO RUN: Last-Mile Delivery Route Optimization & ETA Prediction
+# Last-Mile Delivery Route Optimization & ETA Prediction
 
-This guide explains **how to set up the project, how to run it, what output to expect, what to do when something goes wrong**, and **how to submit it on GitHub**. Follow the steps in order.
 
-Project folder name: `lastmile-eta` (you get this folder after extracting the zip).
 
 ---
 
