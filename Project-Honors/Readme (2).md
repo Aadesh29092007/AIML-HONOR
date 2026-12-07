@@ -1,4 +1,4 @@
-# HOW TO RUN: Last-Mile Delivery Route Optimization & ETA Prediction
+ Last-Mile Delivery Route Optimization & ETA Prediction
 
 Ye guide bataati hai ki project **kaise setup karna hai, kaise run karna hai, kya output aayega, error aaye to kya karna hai**, aur **GitHub par kaise submit karna hai**. Pehle se aakhir tak ek-ek step follow karo.
 
