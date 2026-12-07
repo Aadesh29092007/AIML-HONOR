@@ -1,2 +1,0 @@
-# Install the CPU or CUDA build that matches your computer from https://pytorch.org/get-started/locally/
-torch>=2.2,<3
