@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/
+outputs/models/
+packages/sla_audit/build/
+packages/sla_audit/src/*.egg-info/
+*.dat
+*.h5
