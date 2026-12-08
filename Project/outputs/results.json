@@ -1,0 +1,649 @@
+{
+  "unit1": {
+    "n_orders": 52618,
+    "n_trips": 27510,
+    "n_gps_pings": 3601268,
+    "n_hubs": 12,
+    "n_riders": 168,
+    "capacity_splits": 3481,
+    "batch_size_dist": {
+      "1": 11692,
+      "2": 19340,
+      "3": 10620,
+      "4": 8880,
+      "5": 1210,
+      "6": 876
+    },
+    "mean_duration_min": 29.40596107089626,
+    "sla_breach_rate": 0.36612946140104147,
+    "join_seconds": 4.72845955400021,
+    "join_coverage": {
+      "traffic": 0.9994840706106849,
+      "weather": 0.9994840706106849
+    },
+    "model_frame_rows": 52613,
+    "exception_demos": {
+      "CapacityExceededError": "Rider DEMO-R0: batch of 3 orders exceeds capacity 2",
+      "InvalidCoordinateError": "Invalid coordinate (123.0, 79.0)",
+      "DataFeedError": "traffic feed not found: /home/claude/lastmile_eta/data/raw/missing_feed.csv",
+      "FactoryValueError": "Unknown rider kind 'drone'; known=['bicycle', 'cargo_ebike', 'scooter']"
+    },
+    "speed_by_weather": {
+      "clear": {
+        "Bengaluru": 13.640000343322754,
+        "Delhi": 14.680000305175781,
+        "Mumbai": 13.550000190734863,
+        "Nagpur": 16.190000534057617
+      },
+      "cloudy": {
+        "Bengaluru": 12.829999923706055,
+        "Delhi": 13.710000038146973,
+        "Mumbai": 13.5600004196167,
+        "Nagpur": 15.270000457763672
+      },
+      "fog": {
+        "Bengaluru": 12.09000015258789,
+        "Delhi": 12.029999732971191,
+        "Mumbai": 12.109999656677246,
+        "Nagpur": 13.819999694824219
+      },
+      "heavy_rain": {
+        "Bengaluru": 9.550000190734863,
+        "Delhi": 10.260000228881836,
+        "Mumbai": 10.180000305175781,
+        "Nagpur": 11.020000457763672
+      },
+      "rain": {
+        "Bengaluru": 11.619999885559082,
+        "Delhi": 14.210000038146973,
+        "Mumbai": 11.449999809265137,
+        "Nagpur": 13.40999984741211
+      }
+    },
+    "seconds": 24.727747093000062
+  },
+  "unit2": {
+    "n_train": 37326,
+    "n_test": 15287,
+    "split_date": "2026-11-12",
+    "formulas": {
+      "M0_linear_distance": "duration_min ~ distance_km + C(peak_period, Treatment('midday')) + C(weather, Treatment('clear')) + C(rider_type, Sum) + C(city, Helmert) + congestion + n_items + batch_position + queue_wait_min",
+      "M1_bspline_distance": "duration_min ~ bs(distance_km, df=5, degree=3, lower_bound=0, upper_bound=30) + C(peak_period, Treatment('midday')) + C(weather, Treatment('clear')) + C(rider_type, Sum) + C(city, Helmert) + congestion + n_items + batch_position + queue_wait_min",
+      "M2_spline_peak_interaction": "duration_min ~ cr(distance_km, df=5, constraints='center', lower_bound=0, upper_bound=30) + is_peak:bs(distance_km, df=3, lower_bound=0, upper_bound=30) + C(peak_period, Treatment('midday')):congestion + C(peak_period, Treatment('midday')) + C(weather, Treatment('clear')) + C(rider_type, Sum) + C(city, Helmert) + congestion + n_items + batch_position + queue_wait_min"
+    },
+    "patsy_table": {
+      "M0_linear_distance": {
+        "n_params": 19,
+        "adj_R2": 0.9020933784442245,
+        "AIC": 233473.920047238,
+        "BIC": 233635.94151009913,
+        "test_MAE": 3.6358304473356458,
+        "test_RMSE": 5.2831930924470605,
+        "test_R2": 0.9051674759689358,
+        "test_within_5min": 0.7723555962582587
+      },
+      "M1_bspline_distance": {
+        "n_params": 23,
+        "adj_R2": 0.9030109534417385,
+        "AIC": 233126.45121092198,
+        "BIC": 233322.58245543807,
+        "test_MAE": 3.657444459678795,
+        "test_RMSE": 5.2669071128721665,
+        "test_R2": 0.9057512366132863,
+        "test_within_5min": 0.767056976515994
+      },
+      "M2_spline_peak_interaction": {
+        "n_params": 30,
+        "adj_R2": 0.9048514831492623,
+        "AIC": 232418.31576456898,
+        "BIC": 232674.13912698126,
+        "test_MAE": 3.6444094578464705,
+        "test_RMSE": 5.241808724215665,
+        "test_R2": 0.9066473435331234,
+        "test_within_5min": 0.7700660692091319
+      },
+      "F_test_spline_vs_linear": {
+        "F": 89.23669178891957,
+        "p": 1.2834340018127025e-75,
+        "df_diff": 4.0
+      }
+    },
+    "design_columns_M2": [
+      "Intercept",
+      "C(peak_period, Treatment('midday'))[T.evening_peak]",
+      "C(peak_period, Treatment('midday'))[T.late]",
+      "C(peak_period, Treatment('midday'))[T.morning_peak]",
+      "C(peak_period, Treatment('midday'))[T.night]",
+      "C(weather, Treatment('clear'))[T.cloudy]",
+      "C(weather, Treatment('clear'))[T.fog]",
+      "C(weather, Treatment('clear'))[T.heavy_rain]",
+      "C(weather, Treatment('clear'))[T.rain]",
+      "C(rider_type, Sum)[S.bicycle]",
+      "C(rider_type, Sum)[S.cargo_ebike]",
+      "C(city, Helmert)[H.Delhi]",
+      "C(city, Helmert)[H.Mumbai]",
+      "C(city, Helmert)[H.Nagpur]",
+      "cr(distance_km, df=5, constraints='center', lower_bound=0, upper_bound=30)[0]",
+      "cr(distance_km, df=5, constraints='center', lower_bound=0, upper_bound=30)[1]",
+      "cr(distance_km, df=5, constraints='center', lower_bound=0, upper_bound=30)[2]",
+      "cr(distance_km, df=5, constraints='center', lower_bound=0, upper_bound=30)[3]",
+      "cr(distance_km, df=5, constraints='center', lower_bound=0, upper_bound=30)[4]",
+      "is_peak:bs(distance_km, df=3, lower_bound=0, upper_bound=30)[0]",
+      "is_peak:bs(distance_km, df=3, lower_bound=0, upper_bound=30)[1]",
+      "is_peak:bs(distance_km, df=3, lower_bound=0, upper_bound=30)[2]",
+      "congestion",
+      "C(peak_period, Treatment('midday'))[T.evening_peak]:congestion",
+      "C(peak_period, Treatment('midday'))[T.late]:congestion",
+      "C(peak_period, Treatment('midday'))[T.morning_peak]:congestion",
+      "C(peak_period, Treatment('midday'))[T.night]:congestion",
+      "n_items",
+      "batch_position",
+      "queue_wait_min"
+    ],
+    "heteroskedasticity": {
+      "breusch_pagan": {
+        "LM": 4256.807019434735,
+        "p": 0.0,
+        "F": 165.5482612807741,
+        "F_p": 0.0
+      },
+      "white": {
+        "LM": 3491.2303665648146,
+        "p": 0.0
+      },
+      "goldfeld_quandt_by_distance": {
+        "F": 10.74779955161009,
+        "p": 0.0
+      },
+      "hc3_se_inflation_top": {
+        "is_peak:bs(distance_km, df=3, lower_bound=0, upper_bound=30)[2]": 2.161,
+        "cr(distance_km, df=5, constraints='center', lower_bound=0, upper_bound=30)[4]": 2.021,
+        "is_peak:bs(distance_km, df=3, lower_bound=0, upper_bound=30)[1]": 1.915,
+        "C(weather, Treatment('clear'))[T.heavy_rain]": 1.486,
+        "is_peak:bs(distance_km, df=3, lower_bound=0, upper_bound=30)[0]": 1.443,
+        "batch_position": 1.258
+      },
+      "wls_breusch_pagan_p": 0.0,
+      "wls_breusch_pagan_LM": 2620.6437797183544,
+      "log_model_breusch_pagan_LM": 1634.8183205341963,
+      "test_OLS": {
+        "MAE": 3.6444094578464705,
+        "RMSE": 5.241808724215665,
+        "R2": 0.9066473435331234,
+        "within_5min": 0.7700660692091319
+      },
+      "test_WLS": {
+        "MAE": 3.40215312489864,
+        "RMSE": 5.305801875955012,
+        "R2": 0.9043540907436303,
+        "within_5min": 0.8064368417609734
+      },
+      "test_logOLS_smearing": {
+        "MAE": 3.014520112540021,
+        "RMSE": 4.813667106017936,
+        "R2": 0.9212743150222494,
+        "within_5min": 0.834892392228691
+      }
+    },
+    "arima": {
+      "ADF_stat": -11.542069877794793,
+      "ADF_p": 3.614319789776366e-21,
+      "AIC": 1526.5575092423624,
+      "ljung_box_Q24": 56.47834901549504,
+      "ljung_box_p": 0.00019718975835558413,
+      "forecast_MAE_24h": 1.8058196552092045
+    },
+    "benchmark": [
+      {
+        "model": "HistGradientBoosting",
+        "cv_MAE": 2.7443,
+        "cv_MAE_sd": 0.1001,
+        "cv_RMSE": 4.2792,
+        "cv_R2": 0.941,
+        "test_MAE": 2.6167,
+        "test_RMSE": 4.0863,
+        "test_R2": 0.9433,
+        "test_within_5min": 0.8587,
+        "fit_seconds": 1.9212,
+        "predict_ms_per_1k": 8.0341
+      },
+      {
+        "model": "RandomForest",
+        "cv_MAE": 3.0151,
+        "cv_MAE_sd": 0.1185,
+        "cv_RMSE": 4.7336,
+        "cv_R2": 0.9279,
+        "test_MAE": 2.8572,
+        "test_RMSE": 4.4923,
+        "test_R2": 0.9314,
+        "test_within_5min": 0.8393,
+        "fit_seconds": 34.0699,
+        "predict_ms_per_1k": 24.8649
+      },
+      {
+        "model": "Patsy-logOLS (M2)",
+        "cv_MAE": NaN,
+        "cv_MAE_sd": NaN,
+        "cv_RMSE": NaN,
+        "cv_R2": NaN,
+        "test_MAE": 3.0145,
+        "test_RMSE": 4.8137,
+        "test_R2": 0.9213,
+        "test_within_5min": 0.8349,
+        "fit_seconds": NaN,
+        "predict_ms_per_1k": NaN
+      },
+      {
+        "model": "Patsy-WLS (M2)",
+        "cv_MAE": NaN,
+        "cv_MAE_sd": NaN,
+        "cv_RMSE": NaN,
+        "cv_R2": NaN,
+        "test_MAE": 3.4022,
+        "test_RMSE": 5.3058,
+        "test_R2": 0.9044,
+        "test_within_5min": 0.8064,
+        "fit_seconds": NaN,
+        "predict_ms_per_1k": NaN
+      },
+      {
+        "model": "LinearRegression",
+        "cv_MAE": 3.7014,
+        "cv_MAE_sd": 0.0864,
+        "cv_RMSE": 5.4874,
+        "cv_R2": 0.903,
+        "test_MAE": 3.6265,
+        "test_RMSE": 5.2446,
+        "test_R2": 0.9065,
+        "test_within_5min": 0.7697,
+        "fit_seconds": 0.1121,
+        "predict_ms_per_1k": 1.5728
+      },
+      {
+        "model": "Patsy-OLS (M2)",
+        "cv_MAE": NaN,
+        "cv_MAE_sd": NaN,
+        "cv_RMSE": NaN,
+        "cv_R2": NaN,
+        "test_MAE": 3.6444,
+        "test_RMSE": 5.2418,
+        "test_R2": 0.9066,
+        "test_within_5min": 0.7701,
+        "fit_seconds": NaN,
+        "predict_ms_per_1k": NaN
+      },
+      {
+        "model": "Ridge+Spline",
+        "cv_MAE": 3.7125,
+        "cv_MAE_sd": 0.0804,
+        "cv_RMSE": 5.4778,
+        "cv_R2": 0.9034,
+        "test_MAE": 3.6469,
+        "test_RMSE": 5.2374,
+        "test_R2": 0.9068,
+        "test_within_5min": 0.7674,
+        "fit_seconds": 0.1293,
+        "predict_ms_per_1k": 2.0366
+      },
+      {
+        "model": "KNN(k=25)",
+        "cv_MAE": 4.3417,
+        "cv_MAE_sd": 0.1063,
+        "cv_RMSE": 6.8086,
+        "cv_R2": 0.8508,
+        "test_MAE": 4.1262,
+        "test_RMSE": 6.4195,
+        "test_R2": 0.86,
+        "test_within_5min": 0.7491,
+        "fit_seconds": 0.065,
+        "predict_ms_per_1k": 136.2864
+      }
+    ],
+    "seconds": 188.88023009999984
+  },
+  "unit3": {
+    "distance_ms_n1000": {
+      "broadcast": 19.817489999923055,
+      "ufunc.outer": 18.344280000064828,
+      "numba @vectorize": 30.31171399993582,
+      "python loop (extrapolated to n=1000)": 1772.1868055610285
+    },
+    "distance_impls_agree": true,
+    "manhattan_over_haversine_ratio": 1.2735936217251438,
+    "batched_city_matrix_shape": [
+      4,
+      400,
+      400
+    ],
+    "hub_x_drop_tensor_shape": [
+      4,
+      3,
+      400
+    ],
+    "batched_equals_per_city": true,
+    "nearest_hub_share": [
+      0.316,
+      0.36,
+      0.324
+    ],
+    "strides": {
+      "C_order_strides": [
+        12000,
+        8
+      ],
+      "F_order_strides": [
+        8,
+        12000
+      ],
+      "transpose_strides": [
+        8,
+        12000
+      ],
+      "transpose_is_view": true,
+      "transpose_is_F_contiguous": true,
+      "column_slice_contiguous_C": false,
+      "column_slice_contiguous_F": true,
+      "C_row_sum_ms": 1.7573820000507112,
+      "F_row_sum_ms": 0.9906059999593708,
+      "window_view_shape": [
+        999985,
+        16
+      ],
+      "window_view_bytes_owned": 0,
+      "window_materialised_MB": 128.0,
+      "window_matches_numpy": true
+    },
+    "strided_rolling_equals_pandas": true,
+    "maximum_accumulate_monotone": true,
+    "routing": {
+      "B": 256,
+      "n": 40,
+      "valid_tours": true,
+      "gufunc_cpu_seconds": 0.007065175999969142,
+      "gufunc_parallel_seconds": 0.003521365999858972,
+      "python_seconds_extrapolated": 0.6122706239984836,
+      "speedup_cpu_vs_python": 86.6603498626443,
+      "numba_equals_python": true,
+      "parallel_equals_cpu": true,
+      "mean_km_random": 147.47925376235898,
+      "mean_km_nn": 42.9500986744856,
+      "mean_km_2opt": 38.003044685368764,
+      "mean_km_2opt_from_random": 39.01882765148518,
+      "mean_saving_vs_nn_pct": 11.198768476573116,
+      "reduceat_matches_tour_length": true,
+      "eta_last_stop_min_example": 205.29073679830736
+    },
+    "seconds": 1.2845787040000687
+  },
+  "unit4": {
+    "dtype": "[('rider_idx', '<i4'), ('trip_id', '<i4'), ('ts', '<i8'), ('lat', '<f8'), ('lon', '<f8'), ('speed_kmph', '<f4'), ('city_code', '|i1')]",
+    "itemsize_bytes": 37,
+    "n": 3601268,
+    "hdf5": {
+      "write_seconds": 1.9406674360000125,
+      "file_MB": 49.798287,
+      "raw_MB": 133.246916
+    },
+    "memmap": {
+      "write_seconds": 0.28041356900007486,
+      "blocked_read_seconds": 0.36764274200004365,
+      "file_MB": 133.246916,
+      "agrees_with_hdf5": true
+    },
+    "field_access_is_view": true,
+    "grid_index": {
+      "Bengaluru": {
+        "n_pings": 941391,
+        "cells": 1378304,
+        "build_ms": 20.173563000071226,
+        "index_query_ms_avg": 0.05206951499644674,
+        "brute_force_ms_avg": 10.380686904996992,
+        "speedup": 199.3620817421744,
+        "results_identical": true,
+        "avg_hits": 184.675
+      },
+      "Mumbai": {
+        "n_pings": 945722,
+        "cells": 1379328,
+        "build_ms": 19.16234599980271,
+        "index_query_ms_avg": 0.04178458500632587,
+        "brute_force_ms_avg": 10.16111154001237,
+        "speedup": 243.17847212013845,
+        "results_identical": true,
+        "avg_hits": 151.685
+      },
+      "Delhi": {
+        "n_pings": 885346,
+        "cells": 1377280,
+        "build_ms": 16.897061999998186,
+        "index_query_ms_avg": 0.04293497500157173,
+        "brute_force_ms_avg": 9.537083809999558,
+        "speedup": 222.1285515980953,
+        "results_identical": true,
+        "avg_hits": 147.1
+      },
+      "Nagpur": {
+        "n_pings": 828809,
+        "cells": 1378304,
+        "build_ms": 19.972542000004978,
+        "index_query_ms_avg": 0.040100074991187284,
+        "brute_force_ms_avg": 9.207527485000355,
+        "speedup": 229.61372234400747,
+        "results_identical": true,
+        "avg_hits": 142.33
+      }
+    },
+    "seconds": 15.853900373999977
+  },
+  "unit5_spark": {
+    "spark_version": "4.3.0",
+    "sla_audit_version": "1.0.0",
+    "wheel": "sla_audit-1.0.0-py3-none-any.whl",
+    "shipped_as": "/tmp/sla_audit-1.0.0-py3-none-any.zip",
+    "ingest_partition_seconds": 25.9819350209998,
+    "n_gps_events": 3601268,
+    "n_disk_partitions": 49,
+    "shuffle_partition_rows": {
+      "min": 4,
+      "max": 599865,
+      "mean": 240084.53333333333
+    },
+    "catalyst": {
+      "query_gh5": "te7u6",
+      "partition_filters_present": true,
+      "pushed_filters_present": true,
+      "pruned_query_seconds": 0.60006759099997,
+      "full_scan_seconds": 0.9113790119999976,
+      "pruned_windows": 1160
+    },
+    "rdd_vs_dataframe_match": true,
+    "mumbai_gh5_cells": 12,
+    "audit_seconds": 15.209155956000131,
+    "sla_by_city": [
+      {
+        "city": "Bengaluru",
+        "orders": 13021,
+        "breach_rate": 0.3954,
+        "mean_min": 30.78,
+        "p90_min": 56.83,
+        "total_breach_min": 96090.0
+      },
+      {
+        "city": "Delhi",
+        "orders": 13061,
+        "breach_rate": 0.3527,
+        "mean_min": 28.79,
+        "p90_min": 52.31,
+        "total_breach_min": 78934.5
+      },
+      {
+        "city": "Mumbai",
+        "orders": 13278,
+        "breach_rate": 0.3951,
+        "mean_min": 30.81,
+        "p90_min": 56.51,
+        "total_breach_min": 98086.0
+      },
+      {
+        "city": "Nagpur",
+        "orders": 13258,
+        "breach_rate": 0.3217,
+        "mean_min": 27.27,
+        "p90_min": 49.54,
+        "total_breach_min": 67309.4
+      }
+    ],
+    "ping_quality": [
+      {
+        "city": "Bengaluru",
+        "pings": 941391,
+        "gap_rate": 0.00108,
+        "teleport_rate": 0.0057,
+        "median_gap_s": 20.0,
+        "p95_implied_kmph": 16.82
+      },
+      {
+        "city": "Delhi",
+        "pings": 885346,
+        "gap_rate": 0.00129,
+        "teleport_rate": 0.00586,
+        "median_gap_s": 20.0,
+        "p95_implied_kmph": 17.6
+      },
+      {
+        "city": "Mumbai",
+        "pings": 945722,
+        "gap_rate": 0.00108,
+        "teleport_rate": 0.00591,
+        "median_gap_s": 20.0,
+        "p95_implied_kmph": 16.77
+      },
+      {
+        "city": "Nagpur",
+        "pings": 828809,
+        "gap_rate": 0.00122,
+        "teleport_rate": 0.00583,
+        "median_gap_s": 20.0,
+        "p95_implied_kmph": 18.72
+      }
+    ],
+    "feature_rows": 26464,
+    "feature_seconds": 8.254074304999904,
+    "seconds": 66.21902012300006
+  },
+  "unit5_dl": {
+    "n_train": 31727,
+    "n_val": 5599,
+    "n_test": 15287,
+    "seq_shape": [
+      8,
+      2
+    ],
+    "n_numeric": 15,
+    "embeddings": {
+      "city": 5,
+      "rider_type": 4,
+      "weather": 6,
+      "peak_period": 6,
+      "hub_id": 13,
+      "zone_key": 111
+    },
+    "pytorch": {
+      "train_seconds": 41.353571958999964,
+      "params": 21996,
+      "best_val_mae": 2.9146502017974854,
+      "epochs_run": 14,
+      "test_MAE": 2.669063185457921,
+      "test_RMSE": 4.186173952298035,
+      "test_R2": 0.940461363537036,
+      "test_within_5min": 0.8556289657879244
+    },
+    "tensorflow": {
+      "train_seconds": 16.557943110999986,
+      "params": 21996,
+      "best_val_mae": 2.974079132080078,
+      "epochs_run": 13,
+      "test_MAE": 2.7120613239225535,
+      "test_RMSE": 4.173946217592123,
+      "test_R2": 0.9408086780010441,
+      "test_within_5min": 0.8514424020409498
+    },
+    "frameworks_prediction_corr": 0.9961590893650039,
+    "seconds": 64.51424350299999
+  },
+  "final": {
+    "leaderboard": [
+      {
+        "model": "HistGradientBoosting",
+        "test_MAE": 2.6167,
+        "test_RMSE": 4.0863,
+        "test_R2": 0.9433,
+        "test_within_5min": 0.8587
+      },
+      {
+        "model": "PyTorch ST-GRU",
+        "test_MAE": 2.6691,
+        "test_RMSE": 4.1862,
+        "test_R2": 0.9405,
+        "test_within_5min": 0.8556
+      },
+      {
+        "model": "TensorFlow ST-GRU",
+        "test_MAE": 2.7121,
+        "test_RMSE": 4.1739,
+        "test_R2": 0.9408,
+        "test_within_5min": 0.8514
+      },
+      {
+        "model": "RandomForest",
+        "test_MAE": 2.8572,
+        "test_RMSE": 4.4923,
+        "test_R2": 0.9314,
+        "test_within_5min": 0.8393
+      },
+      {
+        "model": "Patsy-logOLS (M2)",
+        "test_MAE": 3.0145,
+        "test_RMSE": 4.8137,
+        "test_R2": 0.9213,
+        "test_within_5min": 0.8349
+      },
+      {
+        "model": "Patsy-WLS (M2)",
+        "test_MAE": 3.4022,
+        "test_RMSE": 5.3058,
+        "test_R2": 0.9044,
+        "test_within_5min": 0.8064
+      },
+      {
+        "model": "LinearRegression",
+        "test_MAE": 3.6265,
+        "test_RMSE": 5.2446,
+        "test_R2": 0.9065,
+        "test_within_5min": 0.7697
+      },
+      {
+        "model": "Patsy-OLS (M2)",
+        "test_MAE": 3.6444,
+        "test_RMSE": 5.2418,
+        "test_R2": 0.9066,
+        "test_within_5min": 0.7701
+      },
+      {
+        "model": "Ridge+Spline",
+        "test_MAE": 3.6469,
+        "test_RMSE": 5.2374,
+        "test_R2": 0.9068,
+        "test_within_5min": 0.7674
+      },
+      {
+        "model": "KNN(k=25)",
+        "test_MAE": 4.1262,
+        "test_RMSE": 6.4195,
+        "test_R2": 0.86,
+        "test_within_5min": 0.7491
+      }
+    ],
+    "best_model": "HistGradientBoosting"
+  }
+}
