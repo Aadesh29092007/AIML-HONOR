@@ -1,0 +1,4 @@
+[
+  "tests/test_geohash.py::test_known_vectors",
+  "tests/test_geohash.py::test_roundtrip"
+]

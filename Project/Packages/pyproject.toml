@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sla_audit"
+version = "1.0.0"
+description = "PySpark SLA audit toolkit for last-mile courier GPS events (geohash partitioning, ping quality, SLA breaches)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Assignment 18 - Advanced Python for ML" }]
+dependencies = ["pyspark>=3.4"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
